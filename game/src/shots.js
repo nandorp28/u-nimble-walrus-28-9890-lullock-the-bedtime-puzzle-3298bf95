@@ -6,9 +6,10 @@
 //   dusk    — three stars home, the sky half-dimmed, the hum half-quieted;
 //   night   — six stars home, deep night, nearly quiet;
 //   breathe — the closing breathing cue, mid-breath, circle swollen.
+//   goodnight — the quiet end screen after the last breath (debug only).
 import { BREATH_IN_SEC } from './config.js';
 
-export const SHOT_NAMES = ['start', 'dusk', 'night', 'breathe'];
+export const SHOT_NAMES = ['start', 'dusk', 'night', 'breathe', 'goodnight'];
 
 /** The fixed clock every screenshot is drawn on, so stars never twinkle. */
 export const SHOT_TIME_SECONDS = 12;
@@ -36,6 +37,10 @@ export function stageShot(name, session) {
     // Halfway through the second breath's inhale: the circle is large and
     // the words read "breathe in…".
     session.breathElapsed = (BREATH_IN_SEC + 6) + BREATH_IN_SEC / 2;
+  } else if (name === 'goodnight') {
+    for (let i = 0; i < 7; i += 1) puzzle.settleNow(i);
+    puzzle.dimness = 1;
+    session.screen = 'goodnight';
   } else {
     session.screen = 'play';
   }

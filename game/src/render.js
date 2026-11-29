@@ -298,7 +298,6 @@ function drawBreathingScreen(ctx, elapsedSeconds, timeSeconds) {
 
 function drawGoodnightScreen(ctx, timeSeconds) {
   drawSky(ctx, 1, timeSeconds);
-  drawMoon(ctx, 1);
   ctx.textAlign = 'center';
   ctx.fillStyle = PALETTE.textSoft;
   ctx.font = '300 72px Georgia, "Times New Roman", serif';
